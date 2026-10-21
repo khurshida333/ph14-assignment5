@@ -1,0 +1,79 @@
+**box-sizing: content-box; VS box-sizing: border-box;
+
+.box-1 {
+     box-sizing: content-box; (only main content area will remain 
+     700px x300px excluding margin,padding and even border)
+
+     width: 700px; 
+     height: 300px; 
+     padding: 50px; 
+     border: 30px solid black; 
+} 
+.box-2 {
+    box-sizing: border-box; (total size of the entire box will be 
+    width: 700px x 300px including margin,padding and even border)
+
+    width: 700px; 
+    height: 300px; 
+    padding: 50px; 
+    border: 30px solid black;
+}
+
+**width: min(1180px, 90%); VS width: 90%; max-width: 1180px;
+
+.write{
+    width: min(1180px, 90%); 
+}
+.instead of{
+
+        width: 90%;
+        max-width: 1180px;
+}
+
+#display:none;  VS  visibility:hidden;
+=> display: none;removes the element entirely from the 
+document layout (collapsing its space), while visibility: hidden;
+hides the element visually but preserves its empty space.
+
+
+#display:inline; VS display:inline-block;
+=> Both stay on the same line, but **inline-block lets you set a 
+custom width, height, and top/bottom padding/margins, while 
+**inline completely ignores custom dimensions and vertical spacing.
+=>টেক্সটের ভেতরে স্টাইল: display: inline; ব্যবহার করুন।
+  সহজ পাশাপাশি বাটন বা আইকন: display: inline-block; ব্যবহার করতে পারেন।
+  পুরো পেজ বা কার্ড লেআউট: display: flex; বা grid; ব্যবহার করুন।
+
+#position:relative vs position:absolute
+=> position: relative → Moves the element from its original
+ position, but its original space stays reserved.
+=> position: absolute → Positions the element relative to the nearest 
+positioned parent (relative, absolute, fixed, or sticky); if none exists,
+ it's positioned relative to the page (<body>/viewport).
+
+
+# Common Categories of Pseudo-Classes:
+=> 1. User Action States:
+:hover: Triggers when a cursor moves over an element.:active: Triggers while an element is being actively clicked or pressed.
+:focus: Triggers when an element gains focus via click or keyboard tab.
+:focus-visible: Applies only if the browser determines focus should be visually highlighted (eg, keyboard usage).
+
+
+
+
+# some common pseudo elemnets:
+=> ::before: Inserts virtual content right before the element's actual inner HTML text.
+::after: Inserts virtual content right after the element's actual inner HTML text.
+::first-letter: Targets the very first character inside a block-level text container.
+::first-line: Formats only the first wrapped line of text dynamically.
+::selection: Changes the look (like background or text color) of text highlighted by the user.
+::placeholder: Targets text inside fields before a user begins inputs.
+::marker: Formats the bullet points of list items or summary blocks.
+
+
+# pseudo classes VS pseudo elemnets:
+=> A pseudo-class (: ) styles an entire existing element based on its state (:hover), 
+while a pseudo-element ( ::) styles a specific sub-part of an element or generates new content
+(::before).
+
+

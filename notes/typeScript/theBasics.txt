@@ -1,0 +1,276 @@
+⭐1.What is TypeScript? ===>
+TypeScript = JavaScript + static type checking.
+JavaScript checks many problems when the code runs.
+TypeScript can detect many problems before the code runs.
+*ex :
+let age: number = 21;
+age = "hello"; // ❌ TypeScript error
+
+*Remember:
+JavaScript: dynamic typing
+TypeScript: static type checking
+
+⭐2.Type===>
+A type describes what kind of value a variable can contain and what operations can be
+performed on it.
+*Ex:
+let name: string = "Khurshida";
+let age: number = 21;
+let passed: boolean = true;
+
+⭐3.Type Annotation===>
+
+When you explicitly tell TypeScript the type:
+
+let name: string = "Khurshida";
+let age: number = 21;
+
+The part after the colon(:) is the type annotation.
+
+syntax: (variable: type)
+
+For functions:
+
+function greet(name: string, age: number) {
+    console.log(name, age);
+}
+
+This means:
+
+name → string
+age  → number
+
+
+⭐4.Type Inference ===>
+
+You don't always need to explicitly write the type.
+
+TypeScript can infer the type from the value.
+
+let message = "Hello";
+
+TypeScript understands: let message: string;
+
+So this is unnecessary: let message: string = "Hello";
+
+when TypeScript can already infer it.
+
+Rule: If TypeScript can clearly infer the type, you usually don't need to write it.
+
+⭐5. Function Parameter Types ===>
+
+You can specify what arguments a function accepts:
+
+function add(a: number, b: number) {
+    return a + b;
+}
+Correct:add(10, 20);
+Incorrect:add("10", 20); // ❌
+
+TypeScript helps catch incorrect function calls before runtime.
+
+⭐6. Return Type ===>
+
+You can specify what a function returns:
+
+function greet(name: string): string {
+    return `Hello ${name}`;
+}
+Structure: function functionName(parameter: type): returnType { return something };
+Example: function square(n: number): number { return n * n; }
+
+⭐7. string
+Used for text:
+
+let name: string = "Khurshida";
+let message: string = "Hello World";
+
+⭐8. number
+Used for numbers:
+
+let age: number = 21;
+let price: number = 500;
+
+⭐9. boolean
+
+Used for true / false:
+
+let isStudent: boolean = true;
+
+⭐10. Date
+
+Date represents a Date object.
+
+let today: Date = new Date();
+
+Date() -->returns a string in JavaScript.
+
+new Date()  -->creates a Date object.
+
+
+⭐11. TypeScript vs JavaScript Runtime
+
+TypeScript itself isn't normally run directly by the browser/Node.js.
+
+You write:
+
+test.ts
+   ↓
+TypeScript compiler (tsc)
+   ↓
+test.js
+   ↓
+JavaScript runtime
+
+For example: tsc test.ts creates: test.js
+Then: node test.js
+
+
+⭐12. tsc — TypeScript Compiler 
+
+tsc means TypeScript Compiler.
+
+Install:  npm install -g typescript
+Check:    tsc --version
+Compile:  tsc test.ts
+
+⭐13. Type Erasure 
+
+Type annotations are removed when TypeScript becomes JavaScript.
+
+TypeScript: function greet(name: string): string {return `Hello ${name}`;}
+JavaScript: function greet(name) {return `Hello ${name}`;}
+
+The string annotations don't exist at runtime.
+
+Remember: Type annotations affect type checking, not runtime behavior.
+
+⭐14. Downleveling
+
+TypeScript can convert newer JavaScript syntax into older JavaScript syntax.
+
+For example, modern: `Hello ${name}`  -->can be transformed into older JavaScript.
+
+You can specify the target: tsc --target es2015 test.ts   here, target determines which JavaScript version TypeScript outputs.
+
+Remember: TypeScript
+              ↓
+           target
+              ↓
+     JavaScript version
+
+⭐15. Static Type Checking
+TypeScript can catch problems before execution.
+
+Example: const message = "hello";
+         message(); // ❌
+
+A string isn't callable, so TypeScript reports an error.
+
+Another example: const user = { name: "Daniel", age: 26 };
+                 user.location; // ❌
+
+TypeScript knows location isn't part of that object's known type.
+
+⭐16. TypeScript Can Catch Typos
+
+Example: const announcement = "Hello World!";
+         announcement.toLocaleLowercase(); // ❌
+
+TypeScript can detect that the method name is wrong.
+
+Correct: announcement.toLocaleLowerCase();
+
+⭐17. TypeScript Can Catch Logic Problems
+
+Example: const value = Math.random() < 0.5 ? "a" : "b";
+
+if (value !== "a") {
+
+} else if (value === "b") {
+    // ❌ impossible situation
+}
+
+TypeScript can recognize that some comparisons don't make sense based on the known
+types/values.
+
+
+⭐18. Tooling 
+
+TypeScript isn't only about errors.
+
+It also improves VS Code's:
+
+autocomplete
+error highlighting
+property suggestions
+quick fixes
+refactoring
+"Go to definition"
+finding references
+
+This is one reason TypeScript is useful for large JavaScript projects.
+
+⭐19. any
+
+any essentially tells TypeScript:
+
+"Don't worry about checking this value."
+
+Example:
+
+let data: any = "hello";
+
+data = 123;
+data = true;
+data = {};
+
+It can be useful sometimes, but excessive use defeats the purpose of TypeScript's type checking.
+
+Remember
+any = maximum flexibility
+     ↓
+less type safety
+⭐20. noImplicitAny
+
+Sometimes TypeScript doesn't know a type and falls back to any.
+
+noImplicitAny tells TypeScript:
+
+Don't silently allow variables/parameters to become any.
+
+Example:
+
+function greet(name) {
+    console.log(name);
+}
+
+With strict settings, TypeScript can complain because name implicitly becomes any.
+
+
+⭐21. null and undefined
+
+JavaScript has: null undefined   --> They represent missing/absent values.
+
+With: { "strictNullChecks": true }
+
+TypeScript makes you handle them more explicitly.
+
+Example conceptually(Type Declaration):  let name: string | null ;
+Example conceptually(Value Assignment):  let name: string | null = null ;
+
+
+Now TypeScript knows:  name = string OR null and null is it's initial value
+
+⭐22. strict
+You can enable stronger type checking with: {"compilerOptions": { "strict": true}}
+
+strict: true --> enables TypeScript's strictness checks together.
+
+⭐23. noEmitOnError
+
+Normally TypeScript can still generate JavaScript even if it finds type errors.
+
+To prevent that: tsc --noEmitOnError test.ts
+
+Then TypeScript won't update the JavaScript output when there are errors.

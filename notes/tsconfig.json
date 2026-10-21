@@ -1,0 +1,104 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    // "rootDir": "./src",
+    // "outDir": "./dist",
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "module": "nodenext",
+    "target": "esnext",
+    "types": [],
+    // For nodejs:
+    // "lib": ["esnext"],
+    // "types": ["node"],
+    // and npm install -D @types/node
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+  }
+}
+
+
+📊 কনফিগারেশনের প্রতিটি অংশের সহজ ব্যাখ্যা:
+
+  ১. এনভায়রনমেন্ট এবং মডিউল সেটিংস (Environment Settings)
+  "module": "nodenext": এটি আধুনিক 
+   Node.js প্রজেক্টের জন্য মডিউল সিস্টেম নির্ধারণ করে। এটি ECMAScript Modules (ESM) এবং CommonJS (CJS)
+   উভয়েরই আধুনিক সাপোর্ট নিশ্চিত করে।
+   "target": "esnext": আপনার টাইপস্ক্রিপ্ট কোড কম্পাইল হওয়ার পর 
+   জাভাস্ক্রিপ্টের কোন ভার্সনে রূপান্তরিত হবে তা এটি ঠিক করে। esnext মানে হলো জাভাস্ক্রিপ্টের একেবারে লেটেস্ট 
+   বা সর্বশেষ ফিচারগুলো আউটপুটে বজায় থাকবে।
+   "types": []: এটি গ্লোবাল টাইপ ডেফিনিশন (যেমন- Node বা Jest
+    এর গ্লোবাল ভ্যারিয়েবল) লোড হওয়া বন্ধ রাখে। এটি ফাঁকা রাখার অর্থ হলো প্রজেক্টে অপ্রয়োজনীয় গ্লোবাল টাইপ যোগ হবে না।
+  ২. আউটপুট এবং ডিবাগিং সেটিংস (Other Outputs)
+  "sourceMap": true: এটি .js.map ফাইল তৈরি করে। এর ফলে ব্রাউজার 
+   বা কোড এডিটরে জাভাস্ক্রিপ্ট রান করার সময়ও সরাসরি মূল টাইপস্ক্রিপ্ট কোড দেখে ডিবাগ (ভুলত্রুটি খোঁজা) করা যায়।
+   "declaration": true: এটি আপনার কোডের জন্য .d.ts (Type Declaration) ফাইল তৈরি করে। আপনি যদি কোনো
+   লাইব্রেরি বা প্যাকেজ তৈরি করেন, তবে অন্য ডেভেলপাররা যাতে আপনার কোডের টাইপ সাপোর্ট পায় সেজন্য এটি অত্যন্ত
+   জরুরি।
+   "declarationMap": true: এটি ডিক্লেয়ারেশন ফাইলের জন্য সোর্স ম্যাপ তৈরি করে। এর সুবিধা হলো, কোড এডিটরে
+   কোনো ফাংশনের ওপর 
+   "Go to Definition" ক্লিক করলে এটি সরাসরি আসল .ts ফাইলে নিয়ে যায়।
+
+  ৩. কঠোর টাইপ-চেকিং (Stricter Typechecking Options)
+  "noUncheckedIndexedAccess": true: কোনো অবজেক্ট বা অ্যারে 
+   থেকে অজানা কী (Key) বা ইনডেক্স দিয়ে ভ্যালু রিড করার সময় টাইপস্ক্রিপ্ট স্বয়ংক্রিয়ভাবে তার সাথে | undefined যোগ করে 
+   দেয়। যেমন- array[5] এর ভ্যালু সরাসরি number না দেখিয়ে number | undefined দেখাবে, যা রানটাইম ক্র্যাশ কমাতে সাহায্য
+   করে।
+   "exactOptionalPropertyTypes": true: ইন্টারফেসে কোনো অপশনাল প্রপার্টি থাকলে (যেমন- age? : number), 
+   সেটির ভ্যালু হিসেবে শুধু number দেওয়া যাবে অথবা প্রপার্টিটি একেবারেই বাদ দেওয়া যাবে। কিন্তু আপনি সেটিতে জোর করে
+   undefined ভ্যালু সেট করতে পারবেন না।
+
+  ৪. রিকমেন্ডেড বা সাজেস্টেড সেটিংস (Recommended Options)
+    "strict": true: এটি টাইপস্ক্রিপ্টের সবচেয়ে গুরুত্বপূর্ণ সেটিং। 
+    এটি অন থাকলে টাইপস্ক্রিপ্টের সব ধরনের কঠোর রুলস (যেমন- noImplicitAny, strictNullChecks ইত্যাদি) একসাথে চালু 
+    হয়ে যায়, যা কোডের গুণগত মান সর্বোচ্চ পর্যায়ে নিয়ে যায়।
+    "jsx": "react-jsx": আপনি যদি React ব্যবহার করেন, তবে এই 
+    সেটিংটি JSX কোডকে আধুনিক React 17+ এর রানটাইম ফরম্যাটে কম্পাইল করে। এর জন্য কোডের ওপরে আলাদাভাবে
+    import React from 'react' লেখার প্রয়োজন হয় না।
+    "verbatimModuleSyntax": true: এটি মডিউল ইমপোর্ট/এক্সপোর্ট
+    সিস্টেমকে খুব পরিষ্কার রাখে। টাইপস্ক্রিপ্ট নিজের বুদ্ধিতে কোনো ইমপোর্ট লাইন মুছে ফেলবে না। শুধুমাত্র যেগুলো 
+    import type দিয়ে লেখা, সেগুলোই জাভাস্ক্রিপ্ট আউটপুট থেকে বাদ যাবে।
+    "isolatedModules": true: এটি নিশ্চিত 
+    করে যে প্রতিটি ফাইল যেন অন্য ফাইলের ওপর নির্ভর না করে একা একাই কম্পাইল হতে পারে। এটি Vite, Babel বা 
+    esbuild এর মতো থার্ড-পার্টি ফাস্ট বিল্ড টুল ব্যবহারের জন্য জরুরি।
+    "noUncheckedSideEffectImports": true: আপনার 
+    কোডে যদি এমন কোনো ইমপোর্ট থাকে যা কোনো ফাইল থেকে ডেটা নেয় না বরং শুধু সাইড-ইফেক্ট তৈরি করে 
+    (যেমন- import "oops-file"), তবে সেই ফাইলটি প্রজেক্টে সত্যিই আছে কি না তা কঠোরভাবে চেক করবে। ফাইলটি না
+    থাকলে এরর দেখাবে।
+    "moduleDetection": "force": এটি প্রজেক্টের প্রতিটি ফাইলকে (এমনকি যেগুলোতে কোনো 
+    মপোর্ট/এক্সপোর্ট লাইন নেই সেগুলোকে) গ্লোবাল স্ক্রিপ্ট হিসেবে বিবেচনা না করে একটি স্বাধীন মডিউল হিসেবে গণ্য করতে
+    বাধ্য করে।
+    "skipLibCheck": true: এটি আপনার node_modules ফোল্ডারের ভেতরের থার্ড-পার্টি লাইব্রেরিগুলোর .d.ts 
+    ফাইলের টাইপ চেকিং স্কিপ বা বাদ দেয়। এতে করে কোড কম্পাইল হওয়ার গতি বা স্পিড অনেক বৃদ্ধি পায়।
+
+  💡 মন্তব্য করা (Commented Out) লাইনগুলো কী?
+     ফাইলের কিছু লাইনের শুরুতে ডবল স্ল্যাশ // দেওয়া আছে (যেমন- "rootDir", "outDir", "noUnusedLocals" ইত্যাদি)।
+     এর মানে হলো এই অপশনগুলো বর্তমানে বন্ধ বা নিষ্ক্রিয় আছে। আপনি যদি প্রজেক্টের সোর্স কোড নির্দিষ্ট কোনো ফোল্ডারে 
+     (যেমন- src) রাখতে চান এবং জাভাস্ক্রিপ্ট ফাইলগুলো অন্য ফোল্ডারে (যেমন- dist) জমা করতে চান, তবে ওই লাইনের 
+     শুরুর // কেটে দিয়ে সেগুলো চালু করতে পারেন।

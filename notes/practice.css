@@ -1,0 +1,49 @@
+/*Declaring CSS variables:
+:root {
+    --name-of-variable: value;
+}
+ */
+
+:root { 
+    --primary-font: Tahoma, Verdana, sans-serif;
+    --primary-color: #63aeeb;
+    --secondary-color: #6E7678;
+    --background-color: #f8f9fa;
+    --accent-color: #ffd561;
+    --border-color: #e1e4e8;
+    --border-radius: 6px;
+} 
+/*Using CSS variables:
+selector {
+ property: var(--name-of-variable);
+}
+ */
+
+body { 
+    font-family: var(--primary-font); 
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+}
+h1 {
+    color: var(--primary-color);
+    margin-top: 20px;
+}
+h2 {
+    color: var(--secondary-color);
+    margin-top: 5px;
+}
+
+.container {
+    border: solid 1px var(--border-color);
+    border-radius: var(--border-radius);
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+}
+.btn {
+    background-color: var(--primary-color);
+    border-radius: var(--border-radius);
+    color: var(--background-color);
+    cursor: pointer;
+    
+}

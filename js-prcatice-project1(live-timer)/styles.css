@@ -1,0 +1,94 @@
+* {
+      box-sizing: border-box;
+      margin: 0px;
+      padding: 0px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-image: url('images/bg-banner.png');
+      background-repeat: no-repeat;
+      background-size: cover; 
+      background-color: #a8ece7;
+      min-height: 115vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-bottom: 70px;
+    }
+
+    /* Logo Styling */
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    .logo {
+      width: 150px;
+      height: 100px;
+      margin-bottom: 6px;
+    }
+
+
+    /* Main Banner */
+    .banner {
+      background-color: #1a8b8c;
+      color: #ffffff;
+      padding: 16px 48px;
+      border-radius: 40px;
+      font-size: 32px;
+      font-weight: bold;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* Countdown Container */
+    .countdown-wrapper {
+      margin-top: 23px;
+      text-align: center;
+    }
+
+    .sub-title {
+      color: #1a8b8c;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .time-unit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-unit .number {
+      font-size: 28px;
+      font-weight: 900;
+      color: #0b2e2f;
+    }
+
+    .time-unit .label {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2b7a7b;
+    }
+
+    .divider {
+      padding: 0 12px;
+      color: #2b7a7b;
+      font-size: 30px;
+      font-weight: bold;
+      padding-top: -10px;
+   
+    
+    }

@@ -1,0 +1,240 @@
+<!--topic(CSS variables)-->
+<!--Declaring CSS variables-->
+:root {
+    --name-of-variable: value;
+}
+<!--Using CSS variables-->
+selector {
+ property: var(--name-of-variable);
+}
+<!--Why use CSS variables?
+  Benefits of using variables:
+ _Reusability 
+ _Flexibility 
+ _Modularity 
+ _Readability 
+ _Dynamic changes
+ 
+CSS variables can help you create more efficient, flexible, 
+and maintainable code, which can save you time and effort in
+the long run.
+ -->
+
+ <!--topic(margin/padding):
+ margin/padding: top right bottom left;
+ margin/padding: top right+left bottom;
+ margin/padding: top+bottom right+left;
+ margin/padding: top+right+bottom+left;
+ -->
+
+<!--
+<html-tag class="sth"></html-tag>
+html-tag.sth {
+    border-style: dotted;
+    border-style: dashed;
+    border-style: solid;
+    border-style: double;
+    border-style: groove;
+    border-style: ridge;
+    border-style: inset;
+    border-style: outset;
+    border-style: hidden;
+    border-style: dotted dashed solid double;
+    border-style: none;
+
+    border-width: top right bottom left;
+    border-width: top+bottom right+left;
+    border-width: medium;
+    border-width: thick;
+
+    border-top-width: 5px;
+    border-right-width: 5px;    
+    border-bottom-width: 5px;
+    border-left-width: 5px;
+
+    border-color: red/#ff0000/rgb(255, 0, 0)/hsl(0, 100%, 50%);
+    border-color: red(top) green(right) blue(bottom) yellow(left); 
+    border-left-color: red;
+    border-right-color: green;
+    border-bottom-color: blue;
+    border-top-color: yellow;
+
+ 
+    border-style: dotted(top) solid(right) double(bottom) dashed(left);
+    border-style: dotted(top) solid(right+left) double(bottom);
+    border-style: dotted(top+bottom) solid(right+left);
+    border-style: dotted;
+
+    seperately?    
+    border-top-style: dotted;
+    border-right-style: solid;
+    border-bottom-style: dotted;
+    border-left-style: solid;
+    
+
+    border: 5px solid red;
+    border: border-width, border-style, border-color;
+    border-left: border-width, border-style, border-color;
+    border-bottom: border-width, border-style, border-color;
+
+     border-radius: 5px;
+
+      margin: auto;   
+      [horizontally center the element within its container. 
+      The element will then take up the specified width, and the
+      remaining space will be split equally between the left and right margins]
+
+      margin-left: inherit; 
+      [this will make the left margin of the element inherit 
+      the value of its parent element's left margin]
+
+      topic(padding box sizing):
+      width: ;
+      padding: ;
+      box-sizing: border-box;    [to keep the width fixed, no matter the amount of padding]
+
+
+
+      padding: auto 8%;
+
+
+
+
+    Here are the block-level elements in HTML:
+
+        <address>  <article>   <aside>   <blockquote>  <canvas>   <dd>   <div>   <dl>  
+           <dt>   <fieldset>   <figcaption>  <figure>  <footer>  <form>  <h1>  <h6>  <header>
+              <hr>   <li>   <main>  <nav>  <noscript>  <ol>  <p>  <pre>  <section>  
+                <table>   <tfoot>   <ul>   <video>
+
+    Facts about block elements:
+      1.A block-level element always starts on a new line, and the browsers automatically
+        add some space (a margin) before and after the element.
+      2.A block-level element always takes up the full width available (stretches out to the 
+        left and right as far as it can).
+
+    
+    Here are the inline elements in HTML:
+
+    <a>  <abbr>  <acronym>  <b>  <bdo>  <big>  <br>  <button>  <cite>  <code>  <dfn>  <em> 
+        <i>  <img>  <input>  <kbd>  <label>  <map>  <object>  <output>  <q>  <samp>  <script>
+            <select>  <small>  <span>  <strong>  <sub>  <sup>  <textarea>  <time>
+                <tt>  <var>
+
+    Facts about block elements:
+      1. An inline element does not start on a new line.
+      2. An inline element only takes up as much width as necessary.
+      3.An inline element cannot contain a block-level element.
+-->
+    
+<!-- Flexbox vs. Grid
+     CSS Flexbox is used for a one-dimensional layout, with rows OR columns.
+     CSS Grid is used for a two-dimensional layout, with rows AND columns.
+
+
+-->
+
+display: table-cell  ????
+flex-basis ??
+padding-block??
+padding-block: 2rem..................rem?
+width: min(95%, 78px)
+margin-inline: auto(https://www.youtube.com/watch?v=mUOJgbg5NG4)
+
+grid-column-start
+grid-column-end
+
+display: none;
+display: hidden;
+
+
+Grid Extras: Look into minmax(), auto-fit vs auto-fill, and the fr unit.
+             These functions calculate responsive spacing mathematically behind the scenes
+             based on parent container sizes.
+
+.container {
+
+display: flex;
+
+justify-content: flex-start; (horizontally)
+justify-content: flex-end;  (horizontally)
+justify-content: center;    (horizontally)
+justify-content: space-between;   
+justify-content: space-around;   
+justify-content: space-evenly;
+
+align-items: flex-start; (vertically)
+align-items: flex-end;  (vertically)
+align-items: center;   (vertically)
+align-items: stretch;  (vertically)
+align-items: baseline;   (vertically)
+
+(when items contain more than 1 line)
+align-content: flex-start; (vertically)
+align-content: flex-end;  (vertically)
+align-content: center; (vertically)
+align-content: stretch;  (evenly)
+align-content: space-between;
+align-content: space-around;
+
+flex-wrap: nowrap;
+flex-wrap: wrap;
+flex-wrap: wrap-reverse;
+
+flex-direction: row;
+flex-direction: row-reverse;
+flex-direction: column;  (Items flow from top to bottom.)
+flex-direction: column-reverse;   (Items flow from bottom to top.)
+
+ flex-flow: flex-direction flex-wrap;
+ flex-flow: row-reverse wrap;
+ 
+ gap: px;
+ row-gap: px;
+ column-gap: px;
+ gap: (row-gap)px (column-gap)px;
+
+
+)
+
+.item {
+  order:5;  (default is 0)
+  
+  flex-shrink: 1; (default is 1)
+  flex-grow: 2; (defaultis 0)
+  flex-basis: 50px; (default is auto)
+
+  align-self: auto;
+  align-self: flex-start;
+  align-self: flex-end;
+  align-self: center;
+  align-self: baseline;
+  align-self: stretch;
+
+}
+
+
+
+.container{
+  display: grid;
+  grid-template-columns: repeat(3, 100px);   [repeat(how many columns i need, how much space each columns 'd have)]
+  grid-template-columns: repeat(3, minmax(250px, 1fr));   [??]
+}
+
+/* Target a specific child number */
+.parent-class .child-class:nth-child(2) {
+  property: value;
+}
+
+/* Modern syntax: Target the 2nd instance of that class specifically */
+.parent-class :nth-child(2 of .child-class) {
+  property: value;
+}
+
+
+.items:nth-child(2){
+  basically targets teh 2nd element(instance) of the items container or class.
+   
+  grid-row: 1 / span 2; 
+                       (breakdown:  grid-row-start: 1; grid-row-end: span 2;)
+}

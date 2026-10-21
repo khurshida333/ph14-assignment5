@@ -1,0 +1,9 @@
+✅Touple in ts:
+ **use it to define an array with a fixed number and order of elements
+ 🌟টাপল ডিক্লেয়ার এবং ইনিশিয়ালাইজ করা
+let employee: [string, number, boolean] = ["John Doe", 101, true];
+ 🌟টাপলের ভ্যালু অ্যাক্সেস করা
+console.log(employee[0]); // আউটপুট: "John Doe"
+console.log(employee[1]); // আউটপুট: 101
+ 🌟টাপলের ভ্যালু আপডেট করা
+employee[1] = 105; // সঠিক, কারণ ইনডেক্স ১-এ একটি number টাইপ আছে

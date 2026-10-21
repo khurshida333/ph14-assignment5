@@ -1,0 +1,339 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css float and clear</title>
+    <style>
+        .cards{
+            border: 2px solid black;
+            display: flow-root;
+        }
+        img{
+            float:left;
+        }
+        .card{
+             border: 2px solid rgb(250, 132, 132);
+        }
+        .card:nth-child(3){
+            background-color: rgb(208, 248, 253);
+            clear: left;
+        }
+    </style>
+</head>
+<body>
+     <div class="cards">
+        <img src="image/1.avif" alt="card-1" width="230px">
+        <div class="card">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, mollitia quod voluptas vero beatae unde velit assumenda adipisci possimus obcaecati sapiente, ratione quaerat. Atque fugit, a vel laboriosam id praesentium laborum delectus. Deserunt, itaque?
+            </p>
+        </div>
+        <div class="card">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis, veritatis corrupti. Pariatur facilis atque, hic earum minima cumque eos saepe facere asperiores quam aperiam excepturi modi delectus vitae dolorum temporibus expedita autem, culpa sit commodi consequatur numquam reprehenderit, magni laborum! Eligendi porro quam cum unde cupiditate animi cumque sequi, aut, minus eius dignissimos. Rerum numquam quae qui alias doloribus at sed quasi quis itaque recusandae, voluptatum necessitatibus accusamus provident rem modi mollitia officiis deserunt. Quaerat, consequuntur rerum dolore nihil molestias omnis ab ea quas repellendus veritatis dolor dolores mollitia sed repellat, cumque, deserunt temporibus. Autem voluptatum asperiores suscipit repudiandae! Voluptate neque ipsam molestiae labore culpa sit mollitia velit, amet vitae officia placeat voluptatibus ab esse, laboriosam officiis inventore nobis atque cupiditate deserunt aut eveniet non error. Numquam nesciunt sed, suscipit, commodi ea mollitia voluptatem quam saepe deleniti ipsa aspernatur dolore voluptate recusandae molestias rerum consectetur! Odio ea, temporibus unde at quam accusantium rerum ipsa maiores consectetur possimus vitae atque, repellat adipisci! Porro ea accusamus dolore delectus inventore numquam optio debitis consequatur repellat praesentium quam alias perspiciatis iusto sapiente repellendus assumenda temporibus fugit a veniam, soluta quasi magnam sequi commodi placeat? Nihil voluptatem inventore iusto corrupti aperiam molestias rem tempora iure dolor? Placeat, beatae non, fugit iure pariatur id commodi unde consectetur quam ad ipsa inventore maiores nihil, voluptatibus ut amet dolorum recusandae nemo dicta provident quibusdam? Eveniet sunt architecto, necessitatibus possimus impedit mollitia quae inventore minima vitae provident, soluta quidem enim. Neque eos ab quis facilis sit optio ipsam eum nesciunt debitis quam voluptatem, harum similique voluptate rem iste maxime minus aspernatur, pariatur expedita impedit tempore. Molestiae, provident? Quam accusamus ipsam, velit sint suscipit in labore ex. Natus unde, velit fuga minus nulla est tempora quaerat maxime laboriosam ab, cupiditate delectus totam ipsam debitis corporis. Provident accusamus officiis amet, atque, consectetur veniam harum aliquam exercitationem placeat quo quibusdam ipsam earum iusto? Ea, velit minus dignissimos doloribus molestias suscipit harum officia illo eligendi ut, odit, corporis ipsa molestiae nostrum hic provident vero magni voluptatum.
+            </p>
+        </div>
+        <div class="card">Card-3</div>
+     </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox</title>
+    <style>
+        .container-1{
+            border: 2px solid grey;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+        .container-2{
+            border: 2px solid grey;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+        }
+        .container-3{
+            border: 2px solid grey;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+        }
+        .container-4{
+            border: 2px solid grey;
+            height: 80vh;
+            display: flex;
+            flex-wrap: nowrap;
+
+        }
+        .container-5{
+            border: 2px solid grey;
+            height: 80vh;
+            display: flex;
+            flex-wrap: wrap;
+
+        }
+            .container-6{
+                border: 2px solid grey;
+                height: 80vh;
+                display: flex;
+                flex-wrap: wrap-reverse;
+
+            }
+            .container-7{
+                border: 2px solid grey;
+                height: 80vh;
+                display: flex;
+
+            }
+        .item{
+            height: 100px;
+            width: 100px;   
+            border: 3px solid rgb(194, 85, 85);
+            margin: 10px;
+            background-color: rgb(248, 211, 211);
+            text-align: center;
+        }
+        .order-1{
+            order: 1;
+        }
+        .order-2{
+            order: 2;
+        }
+        .order-3{
+            order: 3;
+        }
+        .order-4{
+            order: 4;
+        }
+        .order-5{
+            order: 5;
+        }
+        .order-6{
+            order: 6;
+        }
+        .order-7{
+            order: 7;
+        }
+        .order-8{
+            order: 8;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h3>display:flex_____justify-content: center;_____align-items: center;</h3>
+        <div class="container-1">
+            <div class="item">box-1</div>
+            <div class="item">box-2</div>
+            <div class="item">box-3</div>
+            <div class="item">box-4</div>
+            <div class="item">box-5</div>
+            <div class="item">box-6</div>
+            <div class="item">box-7</div>
+            <div class="item">box-8</div> 
+        </div>
+        <h3>display:flex_____flex-direction: column;_____align-items: center;</h3>
+        <div class="container-2">
+            <div class="item">box-1</div>
+            <div class="item">box-2</div>
+            <div class="item">box-3</div>
+            <div class="item">box-4</div>
+            <div class="item">box-5</div>
+            <div class="item">box-6</div>
+            <div class="item">box-7</div>
+            <div class="item">box-8</div> 
+        </div>
+        <h3>display:flex_____flex-direction: column;_____justify-content: center;</h3>
+        <div class="container-3">
+            <div class="item">box-1</div>
+            <div class="item">box-2</div>
+            <div class="item">box-3</div>
+            <div class="item">box-4</div>
+            <div class="item">box-5</div>
+            <div class="item">box-6</div>
+            <div class="item">box-7</div>
+            <div class="item">box-8</div> 
+        </div>
+        <h3>display:flex_____flex-wrap: nowrap;</h3>
+        <div class="container-4">
+            <div class="item">box-1</div>
+            <div class="item">box-2</div>
+            <div class="item">box-3</div>
+            <div class="item">box-4</div>
+            <div class="item">box-5</div>
+            <div class="item">box-6</div>
+            <div class="item">box-7</div>
+            <div class="item">box-8</div> 
+            <div class="item">box-9</div>
+            <div class="item">box-10</div>
+            <div class="item">box-11</div>
+            <div class="item">box-12</div>
+            <div class="item">box-13</div>
+            <div class="item">box-14</div> 
+            <div class="item">box-15</div>
+            <div class="item">box-16</div>
+            <div class="item">box-17</div>
+            <div class="item">box-18</div>
+            <div class="item">box-19</div>
+            <div class="item">box-20</div>
+            <div class="item">box-21</div>
+            <div class="item">box-22</div> 
+            <div class="item">box-23</div>
+            <div class="item">box-24</div>
+            <div class="item">box-25</div>
+            <div class="item">box-26</div>
+            <div class="item">box-27</div>
+            <div class="item">box-28</div> 
+        </div>
+        <h3>display:flex_____flex-wrap: wrap;</h3>
+        <div class="container-5">
+            <div class="item">box-1</div>
+            <div class="item">box-2</div>
+            <div class="item">box-3</div>
+            <div class="item">box-4</div>
+            <div class="item">box-5</div>
+            <div class="item">box-6</div>
+            <div class="item">box-7</div>
+            <div class="item">box-8</div> 
+            <div class="item">box-9</div>
+            <div class="item">box-10</div>
+            <div class="item">box-11</div>
+            <div class="item">box-12</div>
+            <div class="item">box-13</div>
+            <div class="item">box-14</div> 
+            <div class="item">box-15</div>
+            <div class="item">box-16</div>
+            <div class="item">box-17</div>
+            <div class="item">box-18</div>
+            <div class="item">box-19</div>
+            <div class="item">box-20</div>
+            <div class="item">box-21</div>
+            <div class="item">box-22</div> 
+            <div class="item">box-23</div>
+            <div class="item">box-24</div>
+            <div class="item">box-25</div>
+            <div class="item">box-26</div>
+            <div class="item">box-27</div>
+            <div class="item">box-28</div> 
+        </div>
+        <h3>display:flex_____flex-wrap: wrap-reverse;</h3>
+        <div class="container-6">
+            <div class="item">box-1</div>
+            <div class="item">box-2</div>
+            <div class="item">box-3</div>
+            <div class="item">box-4</div>
+            <div class="item">box-5</div>
+            <div class="item">box-6</div>
+            <div class="item">box-7</div>
+            <div class="item">box-8</div> 
+            <div class="item">box-9</div>
+            <div class="item">box-10</div>
+            <div class="item">box-11</div>
+            <div class="item">box-12</div>
+            <div class="item">box-13</div>
+            <div class="item">box-14</div> 
+            <div class="item">box-15</div>
+            <div class="item">box-16</div>
+            <div class="item">box-17</div>
+            <div class="item">box-18</div>
+            <div class="item">box-19</div>
+            <div class="item">box-20</div>
+            <div class="item">box-21</div>
+            <div class="item">box-22</div> 
+            <div class="item">box-23</div>
+            <div class="item">box-24</div>
+            <div class="item">box-25</div>
+            <div class="item">box-26</div>
+            <div class="item">box-27</div>
+            <div class="item">box-28</div> 
+        </div>
+        <h3>display:flex_____order</h3>
+        <div class="container-7">
+            <div class="item order-3">box-1<br>(order-3)</div>
+            <div class="item order-1">box-2<br>(order-1)</div>
+            <div class="item order-2">box-3<br>(order-2)</div>
+            <div class="item order-4">box-4<br>(order-4)</div>
+            <div class="item order-7">box-5<br>(order-7)</div>
+            <div class="item order-5">box-6<br>(order-5)</div>
+            <div class="item order-8">box-7<br>(order-8)</div>
+            <div class="item order-6">box-8<br>(order-6)</div> 
+        </div>
+    </main>
+</body>
+</html>
+
+
+<!-- notes:
+
+.container {
+
+display: flex;
+
+justify-content: flex-start; (horizontally)
+justify-content: flex-end;  (horizontally)
+justify-content: center;    (horizontally)
+justify-content: space-between;   
+justify-content: space-around;   
+justify-content: space-evenly;
+
+align-items: flex-start; (vertically)
+align-items: flex-end;  (vertically)
+align-items: center;   (vertically)
+align-items: stretch;  (vertically)
+align-items: baseline;   (vertically)
+
+(when items contain more than 1 line)
+align-content: flex-start; (vertically)
+align-content: flex-end;  (vertically)
+align-content: center; (vertically)
+align-content: stretch;  (evenly)
+align-content: space-between;
+align-content: space-around;
+
+flex-wrap: nowrap;
+flex-wrap: wrap;
+flex-wrap: wrap-reverse;
+
+flex-direction: row;
+flex-direction: row-reverse;
+flex-direction: column;  (Items flow from top to bottom.)
+flex-direction: column-reverse;   (Items flow from bottom to top.)
+
+ flex-flow: flex-direction flex-wrap;
+ flex-flow: row-reverse wrap;
+ 
+ gap: px;
+ row-gap: px;
+ column-gap: px;
+ gap: (row-gap)px (column-gap)px;
+
+
+)
+
+.item {
+  order:5;  (default is 0)
+  
+  flex-shrink: 1; (default is 1)
+  flex-grow: 2; (defaultis 0)
+  flex-basis: 50px; (default is auto)
+
+  align-self: auto;
+  align-self: flex-start;
+  align-self: flex-end;
+  align-self: center;
+  align-self: baseline;
+  align-self: stretch;
+
+} -->
+

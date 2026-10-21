@@ -1,0 +1,17 @@
+.box{
+            height: 100px;
+            width: 100px;   
+            border: 1px solid red;
+            border-radius: 10px;
+         }
+
+
+
+.click-btn{
+   background-color: red;
+   color: white;
+   font-weight: bold;
+   border-radius: 10px;
+   padding: 5px 10px;
+  
+}

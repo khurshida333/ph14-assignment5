@@ -1,0 +1,71 @@
+<!-- https://www.youtube.com/watch?v=rg7Fvvl3taU&t=1720s -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css grid</title>
+    <style>
+        .quotes-grid{
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(5, 1fr);
+            /* padding-block: 2rem;
+            width: min(95%, 78px);
+            margin-inline: auto; */
+        }
+        .quotes{
+            border:2px solid rgb(180, 175, 175);
+            border-radius: 20px 2px;
+            padding: 2rem;
+        }
+        .grid-column-span-2{
+            grid-column: span 2;
+        }
+        .quotes:last-child{
+            /* grid-column: span 2; */
+            /* grid-column: 4; */
+            /* grid-column-start: 4; */
+            /* grid-row-start: 1;
+            grid-row-end: span 2; */
+            grid-row: 1 / span 2;
+            grid-column: 4 / span 2;
+
+        }
+        .g1{
+            background-color: rgb(253, 219, 253);
+        }   
+        .g2{
+            background-color: rgb(187, 213, 248);
+        }   
+        .g3{
+            background-color: rgb(209, 250, 205);
+        }   
+        .g4{
+            background-color: rgb(255, 246, 216);
+        }   
+        .g5{
+            background-color: rgb(245, 197, 197);
+        }   
+  
+    </style>
+</head>
+
+<body>
+    <main class="quotes-grid">
+        <article class="quotes g1 grid-column-span-2">(1)"When you want to succeed as bad as you want to breathe, then you'll be successful." —
+            Eric Thomas ?<br>"When you want to succeed as bad as you want to breathe, then you'll be successful." —
+            Eric Thomas</article>
+        <article class="quotes g2">(2)"If talent doesn't come with hard work, hard work will eventually beat talent." — Tim
+            Notke</article>
+        <article class="quotes g3">(3)“i use pain to push me to greatness”
+            ― Eric Thomas</article>
+        <article class="quotes g4 grid-column-span-2">(4)“I do not take constructive criticism from people who have never constructed anything.”
+            ― Eric Thomas</article>
+        <article class="quotes g5">(5)"The world is run by the ruthless, not the righteous. If you want to make it to the top, you have to stop feeling sorry for everyone and start making demands of yourself. Nobody cares about your struggles; they only care about your results. Be the person who does whatever it takes, or be the person who watches others win." "The world is run by the ruthless, not the righteous. If you want to make it to the top, you have to stop feeling sorry for everyone and start making demands of yourself. Nobody cares about your struggles; they only care about your results. Be the person who does whatever it takes, or be the person who watches others win."
+        </article>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,589 @@
+⭐1. Primitive Types
+The 3 most common types:
+
+let name: string = "Alice";
+let age: number = 21;
+let isStudent: boolean = true;
+
+| Type    | Meaning     | Example  |
+| --------| ----------- | ---------|
+| string  | Text        | "Hello"  |
+| number  | All numbers | 42, 3.14 |
+| boolean | True/false  | true     |
+
+Important: JavaScript doesn't separate int and float. Both are number.
+
+❌ Avoid: let x: String;  let y: Number;  let z: Boolean;
+✅ Use: string number boolean
+
+nb: In TypeScript (and JavaScript), uppercase String, Number,Boolean are
+    special objects (Wrapper Objects) , and lowercase string, number,boolean are
+    very simple primitive data types (Primitive Types) .
+
+
+⭐2. Arrays
+Specify the type of elements inside an array:
+let numbers: number[] = [1, 2, 3];
+let names: string[] = ["Alice", "Bob"];
+let flags: boolean[] = [true, false];
+
+Alternative: let numbers: Array<number> = [1, 2, 3];
+
+Remember:
+       number[]       // array of numbers
+       string[]       // array of strings
+       [number]       // NOT the same — this is a tuple
+
+⭐3. any
+any basically tells TypeScript: "Don't type-check this value."
+
+let data: any = "hello";
+
+data = 10;
+data = true;
+data.foo();
+data();
+
+TypeScript won't complain about these.
+
+Why avoid any? Because you lose TypeScript's main benefit: type safety.
+Use it only when necessary.
+
+
+⭐4. noImplicitAny
+
+Sometimes TypeScript can't determine a variable's type.
+
+function greet(name) {
+    console.log(name);
+}
+
+Depending on configuration, name may become an implicit any.
+
+Enable: "noImplicitAny": true
+
+This makes implicit any an error.
+
+Remember: any = weak/no type checking.
+
+⭐5. Type Annotations
+
+A type annotation explicitly tells TypeScript a value's type.
+
+Syntax: let variableName: type = value;
+
+Example:
+let age: number = 21;
+let name: string = "Alice";
+
+Important: Type goes after the variable: let age: number;
+❌ Not: number age;
+
+⭐6. Type Inference
+
+TypeScript can often figure out the type automatically.
+
+let name = "Alice";
+
+TypeScript understands: name is a string
+
+So you usually don't need: let name: string = "Alice";
+
+Rule: Inference = TypeScript automatically determines the type. Prefer inference when the 
+type is obvious.
+
+⭐7. Functions
+
+TypeScript can type:
+1.Parameters
+2.Return values
+
+1.Parameter type-->  function greet(name: string) { console.log(name);}
+
+Now:
+greet("Alice"); // ✅
+greet(42);      // ❌
+
+2.Return type-->  function getAge(): number {return 21; }
+
+Syntax:  function functionName(parameter: type): returnType {}
+
+
+⭐8. Promise Return Types
+
+an async function returning a number: async function getAge(): Promise<number> {return 21;}
+
+Remember:
+Promise<number>
+Promise<string>
+Promise<boolean>
+
+
+⭐9. Anonymous Functions & Contextual Typing
+
+TypeScript can infer the parameter type from its surrounding context.
+
+const names = ["Alice", "Bob"];
+names.forEach((name) => {
+    console.log(name.toUpperCase());
+});
+
+You didn't write: (name: string)
+because TypeScript knows names is a string[].
+
+This is called: Contextual Typing
+The surrounding context tells TypeScript the type.
+
+⭐10. Object Types
+
+You can describe the shape of an object:
+function printCoord(pt: { x: number; y: number }) {
+    console.log(pt.x);
+    console.log(pt.y);
+}
+
+Valid: printCoord({ x: 3, y: 7 });
+
+The object must have: x → number  and  y → number
+
+Syntax:{ property: type; property: type; }
+
+⭐11. Optional Properties ?
+
+A property can be optional:
+function printName(obj: {
+    first: string;
+    last?: string;
+}) {}
+
+last doesn't have to exist.
+Both are valid:
+1.{ first: "Alice" }
+2.{ first: "Alice", last: "Smith" }
+
+Important: Optional property can be undefined.
+
+Therefore: obj.last.toUpperCase();
+may cause an error.
+
+Use: if (obj.last !== undefined) { obj.last.toUpperCase(); }
+
+Or optional chaining: obj.last?.toUpperCase();  //প্রশ্নবোধক চিহ্ন (?) এর মানে এটি optional
+
+Remember: last?: string
+means: last may be missing/undefined.(যদি পাওয়া যায় তবে string হবে,
+ আর না পাওয়া গেলে সেটি undefined হবে।)
+
+⭐12. Union Types (|)
+A union means:A value can be one of several types.
+
+let id: number | string;
+
+Valid IDs: id = 101;  id = "101";
+
+Invalid: id = true;
+
+Function example:  function printId(id: number | string) { console.log(id); }
+
+⭐13. Working With Union Types
+
+If you have: string | number   -->you can only directly use operations common to both types.
+
+For example: function printId(id: string | number) { id.toUpperCase(); // ❌ }
+
+Why? -->toUpperCase() exists on string, but not number.
+
+
+⭐14. Narrowing
+Narrowing = checking the actual type so TypeScript can work with a more specific type.
+
+Use typeof:
+function printId(id: string | number) {
+    if (typeof id === "string") {
+        console.log(id.toUpperCase());
+    } else {
+        console.log(id);
+    }
+}
+
+Inside: if (typeof id === "string")
+so, TypeScript knows: id = string
+In else: id = number
+
+Common narrowing tools : typeof Array.isArray()
+
+Example:
+function welcome(x: string | string[]) {
+    if (Array.isArray(x)) {
+        x.join(" ");
+    } else {
+        x.toUpperCase();
+    }
+}
+
+⭐15. Common Properties of Union Types
+If every member of a union has a property/method, you can use it without narrowing.
+ex: function getFirstThree(x: number[] | string) { return x.slice(0, 3);}
+here, Both string and arrays have: .slice() method
+
+So TypeScript allows it.
+
+so, For: A | B   -->you can directly use something only if both A and B support it.
+
+
+⭐16. Type Aliases
+A type alias gives a type a reusable name.
+
+type Point = {
+    x: number;
+    y: number;
+};
+
+Now:
+function printCoord(pt: Point) {
+    console.log(pt.x);
+}
+Alias for a union
+type ID = number | string;
+
+Then:
+
+let userId: ID;
+Important
+
+A type alias renames a type. It does not create a completely new type.
+
+type Username = string;
+
+Username is still essentially string.
+
+17. Interfaces
+
+An interface is another way to describe an object's structure.
+
+interface Point {
+    x: number;
+    y: number;
+}
+
+Then:
+
+function printCoord(pt: Point) {
+    console.log(pt.x);
+}
+18. type vs interface
+
+Both can describe objects.
+
+Interface
+interface User {
+    name: string;
+    age: number;
+}
+Type
+type User = {
+    name: string;
+    age: number;
+};
+
+For basic object structures, they are often interchangeable.
+
+Main difference
+
+Interface can be extended/reopened.
+
+interface Animal {
+    name: string;
+}
+
+interface Bear extends Animal {
+    honey: boolean;
+}
+
+A type cannot simply be declared twice:
+
+type Animal = {
+    name: string;
+};
+
+// ❌ Can't redefine Animal
+type Animal = {
+    age: number;
+};
+Simple rule
+
+Use interface for object shapes unless you need a feature specific to type.
+
+19. Structural Typing
+
+TypeScript cares about the structure/shape of an object, not its name.
+
+interface Point {
+    x: number;
+    y: number;
+}
+
+This works:
+
+const obj = {
+    x: 10,
+    y: 20
+};
+
+function printPoint(p: Point) {}
+
+printPoint(obj); // ✅
+
+Why?
+
+Because obj has the required structure:
+
+x: number
+y: number
+Remember
+
+Structural typing = "Does it have the required shape?"
+
+20. Type Assertions as
+
+Sometimes you know something's type better than TypeScript does.
+
+const canvas =
+    document.getElementById("main") as HTMLCanvasElement;
+
+You're telling TypeScript:
+
+"Treat this value as this type."
+
+Syntax
+value as Type
+
+Example:
+
+const input = value as string;
+Important
+
+Type assertion does NOT perform runtime checking.
+
+It doesn't convert the value.
+
+"123" as number
+
+doesn't actually turn "123" into 123.
+
+21. Non-null Assertion !
+
+! tells TypeScript:
+
+"I know this isn't null or undefined."
+
+function test(x?: number) {
+    console.log(x!.toFixed());
+}
+
+Without !, TypeScript may complain because x could be undefined.
+
+Important
+
+! does not check anything at runtime.
+
+So don't use it unless you're sure.
+
+22. Literal Types
+
+A literal type represents one exact value.
+
+let x: "hello";
+
+Only:
+
+x = "hello"; // ✅
+
+Not:
+
+x = "hi"; // ❌
+
+Literal types become useful when combined with unions.
+
+type Alignment = "left" | "right" | "center";
+
+Now:
+
+function printText(text: string, alignment: Alignment) {}
+
+Valid:
+
+printText("Hello", "left");
+printText("Hello", "center");
+
+Invalid:
+
+printText("Hello", "top"); // ❌
+23. Numeric Literal Types
+
+Same idea with numbers:
+
+type Result = -1 | 0 | 1;
+
+A function can only return:
+
+-1
+0
+1
+24. Boolean Literal Types
+
+There are only two:
+
+true
+false
+
+In fact:
+
+boolean
+
+is essentially:
+
+true | false
+25. Literal Inference
+
+Consider:
+
+let message = "Hello";
+
+TypeScript generally infers:
+
+string
+
+not:
+
+"Hello"
+
+because message can later change:
+
+message = "Hi";
+
+But:
+
+const message = "Hello";
+
+is inferred as:
+
+"Hello"
+
+because a const cannot be reassigned.
+
+26. as const
+
+as const tells TypeScript to preserve literal values.
+
+const req = {
+    url: "example.com",
+    method: "GET"
+} as const;
+
+Now:
+
+req.method
+
+has literal type:
+
+"GET"
+
+instead of:
+
+string
+Remember
+as const
+
+→ makes values as specific/literal as possible and makes the object readonly.
+
+27. null and undefined
+
+JavaScript has:
+
+null
+undefined
+
+They represent absent/unavailable values.
+
+TypeScript has corresponding types:
+
+null
+undefined
+
+With:
+
+"strictNullChecks": true
+
+TypeScript forces you to handle them safely.
+
+Example:
+
+function greet(name: string | null) {
+    if (name === null) {
+        return;
+    }
+
+    console.log(name.toUpperCase());
+}
+Important recommendation
+
+Use:
+
+"strictNullChecks": true
+
+because it catches many possible bugs.
+
+28. Enums
+
+Enums allow a value to be one of a set of named constants.
+
+enum Direction {
+    Up,
+    Down,
+    Left,
+    Right
+}
+
+Then:
+
+let d = Direction.Up;
+
+Important: Enums are different from most TypeScript features because they also affect JavaScript runtime code.
+
+For now, just understand what they are.
+
+29. bigint
+
+bigint is used for very large integers.
+
+const x: bigint = 100n;
+
+or:
+
+const x: bigint = BigInt(100);
+
+Remember:
+
+number
+
+→ normal numbers
+
+bigint
+
+→ very large integers
+
+30. symbol
+
+symbol creates a unique value/reference.
+
+const id = Symbol("id");
+
+Two symbols with the same description are still different:
+
+const a = Symbol("id");
+const b = Symbol("id");
+
+a === b; // false
+
+Main use: creating unique property keys/identifiers.

@@ -1,0 +1,5 @@
+npm create vite@latest dev-stack -- --template react
+cd dev-stack
+npm install -D tailwindcss postcss autoprefixer daisyui@latest
+npx tailwindcss init -p
+npm install react-toastify lucide-react
