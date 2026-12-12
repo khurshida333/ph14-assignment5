@@ -1,0 +1,5 @@
+npm install cors dotenv express mongodb nodemon
+
+npm install -D @types/express @types/node tsx typescript
+
+npm i --save-dev @types/cors
